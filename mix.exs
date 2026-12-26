@@ -54,7 +54,7 @@ defmodule GenGame.MixProject do
       {:ecto_sql, "~> 3.15"},
       {:postgrex, "~> 0.23"},
       {:jason, "~> 1.4"},
-      {:plug_cowboy, "~> 2.9"}
+      {:bandit, "~> 1.16"}
     ]
   end
 
