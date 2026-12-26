@@ -8,7 +8,9 @@ Visit GenGame [Official Site](https://gengame.rhinobytes.id)
 
 GenGame is realtime and distributed game server, runs on Erlang VM.
 
-Whether you're building a social network game, MMORPG, or TCG, GenGame helps you create a robust backend game server, offering clients for popular game platforms. It's also extensible with Elixir/Erlang or any HTTP server.
+Whether you're building a social network game, MMORPG, or TCG, GenGame helps you create a robust backend game server. It's also extensible with Elixir/Erlang or any HTTP server.
+
+Client libraries are ready for Unity and JavaScript, and a Godot client is on the way.
 
 ## Features
 
@@ -33,26 +35,28 @@ services:
     container_name: gen_game
     image: f4th4n/gen_game:latest
     environment:
-      DATABASE_URL: ecto://postgres:postgres@postgres/gen_game
+      DATABASE_URL: ecto://postgres:postgres@gen_game_db/gen_game
     depends_on:
-      - postgres
+      gen_game_db:
+        condition: service_healthy
     ports:
       - 4000:4000
 
-  postgres:
-    container_name: postgres
+  gen_game_db:
+    container_name: gen_game_db
     image: postgres:19-alpine
-    healthcheck:
-      test: "pg_isready -U postgres"
     volumes:
-      - postgres:/var/lib/postgresql/data
+      - gen_game_db:/var/lib/postgresql
+    healthcheck:
+      test: "pg_isready -h localhost -U postgres"
+      interval: 2s
     environment:
       PSQL_HISTFILE: /root/log/.psql_history
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: gen_game
 
 volumes:
-  postgres:
+  gen_game_db:
 ```
 
 Then run the command:
