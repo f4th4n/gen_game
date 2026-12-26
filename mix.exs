@@ -4,7 +4,7 @@ defmodule GenGame.MixProject do
   def project do
     [
       app: :gen_game,
-      version: "0.1.2",
+      version: "0.1.3",
       elixir: "~> 1.14",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -35,26 +35,26 @@ defmodule GenGame.MixProject do
   defp deps do
     phoenix_deps() ++
       [
-        {:telemetry_metrics, "~> 1.0"},
-        {:telemetry_poller, "~> 1.1"},
-        {:libcluster, "~> 3.4"},
+        {:telemetry_metrics, "~> 1.2"},
+        {:telemetry_poller, "~> 1.3"},
+        {:libcluster, "~> 3.6"},
         {:confex, "~> 3.5"},
         {:ex_doc, ">= 0.0.0", only: :dev, runtime: false},
-        {:req, "~> 0.5"},
+        {:req, "~> 0.7"},
         # Social login dependencies
-        {:ueberauth, "~> 0.10"},
-        {:ueberauth_google, "~> 0.12"}
+        {:ueberauth, "~> 0.12"},
+        {:ueberauth_google, "~> 0.14"}
       ]
   end
 
   defp phoenix_deps() do
     [
-      {:phoenix, "~> 1.7"},
-      {:phoenix_ecto, "~> 4.6"},
-      {:ecto_sql, "~> 3.12"},
-      {:postgrex, "~> 0.18"},
+      {:phoenix, "~> 1.8"},
+      {:phoenix_ecto, "~> 4.7"},
+      {:ecto_sql, "~> 3.15"},
+      {:postgrex, "~> 0.23"},
       {:jason, "~> 1.4"},
-      {:plug_cowboy, "~> 2.7"}
+      {:bandit, "~> 1.16"}
     ]
   end
 
