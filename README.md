@@ -25,7 +25,7 @@ There are two ways to get GenGame up and running: using Docker or building it fr
 
 ### Using Docker (Recommended)
 
-First, create a file `docker-compose.yml`.
+First, create a file `compose.yaml`.
 
 ```yaml
 services:
@@ -33,7 +33,7 @@ services:
     container_name: gen_game
     image: f4th4n/gen_game:latest
     environment:
-      DATABASE_URL: ecto://postgres:postgres@postgres/gen_game_prod
+      DATABASE_URL: ecto://postgres:postgres@postgres/gen_game
     depends_on:
       - postgres
     ports:
@@ -41,7 +41,7 @@ services:
 
   postgres:
     container_name: postgres
-    image: postgres:14-alpine
+    image: postgres:19-alpine
     healthcheck:
       test: "pg_isready -U postgres"
     volumes:
@@ -49,9 +49,7 @@ services:
     environment:
       PSQL_HISTFILE: /root/log/.psql_history
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: gen_game_prod
-    ports:
-      - 5433:5432
+      POSTGRES_DB: gen_game
 
 volumes:
   postgres:
