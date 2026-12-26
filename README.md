@@ -86,8 +86,14 @@ Steps
 
 1. Clone the <u>[repo](https://github.com/f4th4n/gen_game)</u>
 2. Copy `.env.example` to `.env`
-3. Update `.env`, fill DATABASE_URL
-4. Run command below:
+3. Update `.env`, fill DATABASE_URL with your DB connection
+4. Setup DB
+
+```bash
+mix setup
+```
+
+5. Run command below:
 
 ```bash
 source .env

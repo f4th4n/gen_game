@@ -80,7 +80,7 @@ defmodule GenGame.Hooks.HttpServerListener do
         nil
 
       {:error, _error} ->
-        Logger.error("[hooks] HTTP hooks is disabled")
+        Logger.warning("[hooks] HTTP hooks is disabled")
         nil
     end
   end
