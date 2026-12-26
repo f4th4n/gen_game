@@ -4,8 +4,6 @@ defmodule Benchmark.Benchmark do
   """
   use Agent
 
-  require Logger
-
   def start_benchmark() do
     IO.puts(
       "start collecting cpu & memory usage...\nto stop, call Benchmark.Benchmark.stop_benchmark()"

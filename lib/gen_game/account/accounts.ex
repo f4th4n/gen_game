@@ -53,7 +53,8 @@ defmodule GenGame.Account.Accounts do
   @doc """
   Check if a provider_uid is already linked to any account
   """
-  def provider_uid_exists?(provider, provider_uid) when is_binary(provider) and is_binary(provider_uid) do
+  def provider_uid_exists?(provider, provider_uid)
+      when is_binary(provider) and is_binary(provider_uid) do
     query =
       from ol in OauthLink,
         where: ol.provider == ^provider and ol.provider_uid == ^provider_uid

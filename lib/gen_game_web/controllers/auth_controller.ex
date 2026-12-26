@@ -103,6 +103,7 @@ defmodule GenGameWeb.AuthController do
           account: account,
           msg: "Social login successful"
         }
+
         Logger.debug("[AuthController] going to send new token after social login: #{new_token}")
 
         send_oauth_response(conn, response_data, token)
@@ -217,7 +218,11 @@ defmodule GenGameWeb.AuthController do
       %{username: username} = account ->
         # Account already linked - generate new token (multiple sessions support)
         new_token = PlayerSession.create(username)
-        Logger.debug("[AuthController] Social login successful for username: #{username}, created new token: #{new_token}")
+
+        Logger.debug(
+          "[AuthController] Social login successful for username: #{username}, created new token: #{new_token}"
+        )
+
         {:ok, new_token, account}
 
       nil ->
@@ -273,6 +278,7 @@ defmodule GenGameWeb.AuthController do
       case Phoenix.PubSub.broadcast(GenGame.PubSub, topic, {:oauth_result, data}) do
         :ok ->
           Logger.debug("[AuthController] PubSub broadcast successful")
+
         {:error, reason} ->
           Logger.error("[AuthController] PubSub broadcast failed: #{inspect(reason)}")
       end
@@ -286,28 +292,31 @@ defmodule GenGameWeb.AuthController do
 
   # Generate HTML response with appropriate success/error message
   defp html_response(conn, data) do
-    {title, message, status_class} = case data do
-      %{success: true, msg: msg} ->
-        {"OAuth Success", msg, "success"}
+    {title, message, status_class} =
+      case data do
+        %{success: true, msg: msg} ->
+          {"OAuth Success", msg, "success"}
 
-      %{success: false, msg: msg} ->
-        {"OAuth Failed", msg, "error"}
-    end
+        %{success: false, msg: msg} ->
+          {"OAuth Failed", msg, "error"}
+      end
 
     # Add styling based on status
-    background_color = case status_class do
-      "success" -> "#d4edda"
-      "error" -> "#f8d7da"
-      "warning" -> "#fff3cd"
-      _ -> "#d1ecf1"
-    end
+    background_color =
+      case status_class do
+        "success" -> "#d4edda"
+        "error" -> "#f8d7da"
+        "warning" -> "#fff3cd"
+        _ -> "#d1ecf1"
+      end
 
-    text_color = case status_class do
-      "success" -> "#155724"
-      "error" -> "#721c24"
-      "warning" -> "#856404"
-      _ -> "#0c5460"
-    end
+    text_color =
+      case status_class do
+        "success" -> "#155724"
+        "error" -> "#721c24"
+        "warning" -> "#856404"
+        _ -> "#0c5460"
+      end
 
     html = """
     <!DOCTYPE html>
