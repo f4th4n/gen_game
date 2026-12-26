@@ -1,0 +1,27 @@
+services:
+  gen_game:
+    container_name: gen_game
+    image: f4th4n/gen_game:latest
+    environment:
+      DATABASE_URL: ecto://postgres:postgres@gen_game_db/gen_game
+    depends_on:
+      gen_game_db:
+        condition: service_healthy
+    ports:
+      - 4000:4000
+
+  gen_game_db:
+    container_name: gen_game_db
+    image: postgres:19-alpine
+    volumes:
+      - gen_game_db:/var/lib/postgresql
+    healthcheck:
+      test: "pg_isready -h localhost -U postgres"
+      interval: 2s
+    environment:
+      PSQL_HISTFILE: /root/log/.psql_history
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: gen_game
+
+volumes:
+  gen_game_db:
